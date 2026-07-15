@@ -1,5 +1,14 @@
 const container = document.querySelector(".container");
 
+function randomColor() {
+    const red = Math.floor(Math.random() * 256);
+    const green = Math.floor(Math.random() * 256);
+    const blue = Math.floor(Math.random() * 256);
+
+    const color = `rgb(${red}, ${green}, ${blue})`;
+    return color;
+}
+
 function createGrid(gridSize) {
     container.innerHTML = "";
     const squareSize = 500 / gridSize;
@@ -11,7 +20,7 @@ function createGrid(gridSize) {
         div.style.height = squareSize + "px";
 
         div.addEventListener("mouseenter", () => {
-            div.style.backgroundColor = "black";
+            div.style.backgroundColor = randomColor();
         });
 
         container.appendChild(div);
